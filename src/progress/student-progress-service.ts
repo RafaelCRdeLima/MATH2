@@ -45,7 +45,7 @@ export function recordExerciseResult(
       ...progress.skillProgress,
       [skillId]: {
         skillId,
-        masteryLevel: previousProgress?.masteryLevel ?? "started",
+        masteryLevel: previousProgress?.masteryLevel ?? "STARTED",
         attempts: (previousProgress?.attempts ?? 0) + 1,
         correctAnswers: (previousProgress?.correctAnswers ?? 0) + (isCorrect ? 1 : 0),
         updatedAt: now.toISOString()

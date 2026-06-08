@@ -11,17 +11,25 @@ export function createExerciseRegistry(): ExerciseRegistry {
       id: `${skill.id}-count-objects-demo`,
       type: "count_objects",
       skillId: skill.id,
-      question: "How many objects are shown?",
-      answer: 5,
-      choices: [3, 4, 5]
+      difficulty: 1,
+      statement: "How many objects are shown?",
+      internalData: { item: "apple", count: 5 },
+      correctAnswer: 5,
+      answerOptions: [3, 4, 5],
+      successFeedback: "Excellent!",
+      errorFeedback: "Let's count together one more time."
     }),
     number_sequence: (skill) => ({
       id: `${skill.id}-number-sequence-demo`,
       type: "number_sequence",
       skillId: skill.id,
-      question: "What number comes next: 7, 8, 9, ...?",
-      answer: 10,
-      choices: [9, 10, 11]
+      difficulty: 4,
+      statement: "What number comes next: 7, 8, 9, ...?",
+      internalData: { sequence: [7, 8, 9, "_"], missingNumber: 10 },
+      correctAnswer: 10,
+      answerOptions: [9, 10, 11],
+      successFeedback: "Excellent!",
+      errorFeedback: "Observe the sequence carefully."
     })
   };
 }

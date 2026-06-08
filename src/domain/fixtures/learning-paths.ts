@@ -12,16 +12,16 @@ export const sampleLearningPaths: LearningPath[] = [
         name: "Count objects to 10",
         description: "Conta conjuntos pequenos usando apoio visual.",
         prerequisites: [],
-        masteryLevel: "unknown",
-        exerciseTypes: ["count_objects"]
+        masteryLevel: "UNKNOWN",
+        exerciseTypes: ["count_objects", "count_objects_to_10"]
       },
       {
         id: "counting-sequence-to-20",
         name: "Number sequence to 20",
         description: "Reconhece a ordem dos números até 20.",
         prerequisites: ["counting-objects-to-10"],
-        masteryLevel: "unknown",
-        exerciseTypes: ["number_sequence"]
+        masteryLevel: "UNKNOWN",
+        exerciseTypes: ["number_sequence", "countdown_sequence"]
       }
     ]
   },
@@ -36,7 +36,7 @@ export const sampleLearningPaths: LearningPath[] = [
         name: "Add with objects",
         description: "Resolve somas simples juntando grupos visuais.",
         prerequisites: ["counting-objects-to-10"],
-        masteryLevel: "unknown",
+        masteryLevel: "UNKNOWN",
         exerciseTypes: ["addition_visual"]
       },
       {
@@ -44,7 +44,7 @@ export const sampleLearningPaths: LearningPath[] = [
         name: "Addition sentences to 10",
         description: "Relaciona a soma visual com sentenças numéricas.",
         prerequisites: ["addition-with-objects"],
-        masteryLevel: "unknown",
+        masteryLevel: "UNKNOWN",
         exerciseTypes: ["addition_visual", "addition_sentence"]
       }
     ]
@@ -60,7 +60,7 @@ export const sampleLearningPaths: LearningPath[] = [
         name: "Subtract with objects",
         description: "Resolve subtrações simples removendo itens de um grupo.",
         prerequisites: ["counting-objects-to-10"],
-        masteryLevel: "unknown",
+        masteryLevel: "UNKNOWN",
         exerciseTypes: ["subtraction_visual"]
       },
       {
@@ -68,7 +68,7 @@ export const sampleLearningPaths: LearningPath[] = [
         name: "Subtraction sentences to 10",
         description: "Relaciona a retirada visual com sentenças numéricas.",
         prerequisites: ["subtraction-with-objects"],
-        masteryLevel: "unknown",
+        masteryLevel: "UNKNOWN",
         exerciseTypes: ["subtraction_visual", "subtraction_sentence"]
       }
     ]

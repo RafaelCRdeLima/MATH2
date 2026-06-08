@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Math Islands",
+    "slug": "math-islands",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["assets/**/*"],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F4FAFF"
+      }
+    }
+  }
+}

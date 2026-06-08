@@ -8,22 +8,27 @@ facilidade para trocar a interface gráfica no futuro.
 ## Project Structure
 
 - `src/domain`: tipos centrais, níveis de domínio e trilhas de exemplo.
+- `src/application`: casos de uso, contagem, progresso, estrelas, corações, mapa e mascotes.
 - `src/pedagogy`: regras pedagógicas, desbloqueio e recomendação de habilidades.
-- `src/progress`: criação e atualização do progresso do aluno.
+- `src/progress`: persistência conceitual e atualização do progresso do aluno.
 - `src/exercise-engine`: ponto de extensão para novos tipos de exercícios.
 - `src/presentation`: ViewModels e portas usadas pelas telas.
-- `src/ui`: tema, componentes reutilizáveis e modelos iniciais de tela.
+- `src/assets`: configuração e gerenciador de arquivos visuais externos.
+- `src/persistence`: contratos e providers de armazenamento local.
+- `src/theme`: configuração visual centralizada.
+- `src/ui`: componentes reutilizáveis e modelos iniciais de tela.
+- `assets`: local previsto para PNG, SVG, GIFs animados e spritesheets reais.
 - `docs`: notas de arquitetura e decisões do projeto.
 
 ## Mastery Levels
 
 O domínio da criança é representado em inglês no código:
 
-- `unknown`: desconhecido.
-- `started`: iniciado.
-- `practicing`: praticando.
-- `confident`: confiante.
-- `mastered`: dominado.
+- `UNKNOWN`: desconhecido.
+- `STARTED`: iniciado.
+- `PRACTICING`: praticando.
+- `CONFIDENT`: confiante.
+- `MASTERED`: dominado.
 
 ## Development
 
@@ -32,9 +37,86 @@ Quando Node.js estiver disponível:
 ```bash
 npm install
 npm run typecheck
+npm test
 ```
+
+## Running The Expo App
+
+```bash
+npm start
+```
+
+Depois abra no Expo Go usando o QR code, ou rode:
+
+```bash
+npm run android
+npm run ios
+npm run web
+```
+
+A primeira UI real fica em `App.tsx` e `src/mobile`. Ela consome
+`AppFlowController`, ViewModels, `AssetManager` e `visualTheme`.
 
 ## Next Blocks
 
 Os próximos blocos podem adicionar persistência, telas reais em React Native/Expo,
-geradores de exercícios completos e uma recomendação adaptativa mais rica.
+geradores de adição/subtração e uma recomendação adaptativa mais rica.
+
+## Learning Sessions
+
+O fluxo jogavel de contagem fica em `LearningSessionEngine`.
+Uma sessao entra em uma ilha, gera exercicios de contagem, registra acertos e erros,
+controla coracoes e estrelas, completa a ilha ao bater a meta e libera a proxima
+ilha pelo progresso do aluno.
+
+## Local Persistence
+
+A persistencia local fica em `src/persistence` e e acessada por
+`ProfileProgressService`. O motor de sessao nao salva dados diretamente: ele
+entrega `LearningSessionState`, e o servico decide como aplicar isso ao
+`StudentProfile`.
+
+Providers iniciais:
+
+- `InMemoryStorageProvider`: testes e prototipos rapidos.
+- `FileStorageProvider`: ambiente Node/TypeScript atual, com um JSON por perfil.
+
+## Initial App Flow
+
+O fluxo inicial fica em `AppFlowController`.
+
+Ele controla:
+
+- inicializacao do app;
+- criacao ou selecao de perfil;
+- escolha de mascote;
+- entrada no mapa de ilhas;
+- inicio de uma ilha liberada;
+- retorno ao mapa apos uma sessao.
+
+As telas conceituais em `src/ui/screens/app-flow` consomem apenas ViewModels.
+Elas podem ser trocadas por React Native, Flutter ou Expo sem alterar perfil,
+persistencia, mapa, mascote ou sessao.
+
+## Assets
+
+Todos os arquivos visuais devem ser declarados em `src/assets/asset-config.ts`.
+A interface deve resolver imagens e animacoes por `AssetManager`, usando chaves
+semanticas como `heartFull`, `ocean` ou `capybara + happy`, sem depender de
+nomes de arquivo.
+
+Para trocar assets, altere apenas `assetConfig`. Os componentes React Native nao
+usam caminhos fixos.
+
+## Theme And Mascots
+
+Para trocar tema visual, edite `src/theme/theme-config.ts`.
+
+Para trocar mascote, o fluxo chama `selectMascot(mascotId)`. A UI lista mascotes
+via ViewModel e resolve as imagens pelo `AssetManager`.
+
+## UI Separation
+
+Componentes em `src/mobile/components` exibem props prontas. Telas em
+`src/mobile/screens` chamam callbacks. Regras de perfil, desbloqueio, coracoes,
+estrelas, progresso e sessao continuam em `src/application`.

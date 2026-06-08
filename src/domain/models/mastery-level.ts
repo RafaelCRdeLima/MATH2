@@ -1,17 +1,25 @@
 export const masteryLevels = [
-  "unknown",
-  "started",
-  "practicing",
-  "confident",
-  "mastered"
+  "UNKNOWN",
+  "STARTED",
+  "PRACTICING",
+  "CONFIDENT",
+  "MASTERED"
 ] as const;
 
 export type MasteryLevel = (typeof masteryLevels)[number];
 
 export const masteryRank: Record<MasteryLevel, number> = {
-  unknown: 0,
-  started: 1,
-  practicing: 2,
-  confident: 3,
-  mastered: 4
+  UNKNOWN: 0,
+  STARTED: 1,
+  PRACTICING: 2,
+  CONFIDENT: 3,
+  MASTERED: 4
 };
+
+export const masteryAliases = {
+  unknown: "UNKNOWN",
+  started: "STARTED",
+  practicing: "PRACTICING",
+  confident: "CONFIDENT",
+  mastered: "MASTERED"
+} as const;

@@ -17,7 +17,7 @@ export function canUnlockSkill(skill: Skill, progress: StudentProgress): boolean
 
     return (
       requiredProgress !== undefined &&
-      masteryRank[requiredProgress.masteryLevel] >= masteryRank.confident
+      masteryRank[requiredProgress.masteryLevel] >= masteryRank.CONFIDENT
     );
   });
 }
@@ -37,7 +37,7 @@ export function chooseNextRecommendedSkill(
 
   return skills
     .filter((skill) => canUnlockSkill(skill, progress))
-    .filter((skill) => getEffectiveMasteryLevel(skill, progress) !== "mastered")
+    .filter((skill) => getEffectiveMasteryLevel(skill, progress) !== "MASTERED")
     .sort((left, right) => {
       const leftRank = masteryRank[getEffectiveMasteryLevel(left, progress)];
       const rightRank = masteryRank[getEffectiveMasteryLevel(right, progress)];
