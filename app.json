@@ -13,6 +13,12 @@
       "adaptiveIcon": {
         "backgroundColor": "#F4FAFF"
       }
+    },
+    "web": {
+      "output": "single"
+    },
+    "experiments": {
+      "baseUrl": "/MATH2"
     }
   }
 }

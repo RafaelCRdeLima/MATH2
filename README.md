@@ -57,6 +57,28 @@ npm run web
 A primeira UI real fica em `App.tsx` e `src/mobile`. Ela consome
 `AppFlowController`, ViewModels, `AssetManager` e `visualTheme`.
 
+## Playing From GitHub Pages
+
+O projeto publica uma build web do Expo via GitHub Actions em GitHub Pages.
+Depois do push, abra:
+
+```text
+https://rafaelcrdelima.github.io/MATH2/
+```
+
+Se a pagina ainda nao aparecer, confirme no GitHub:
+
+1. Abra `Settings`.
+2. Entre em `Pages`.
+3. Em `Build and deployment`, selecione `GitHub Actions`.
+4. Aguarde o workflow `Deploy Expo Web` terminar.
+
+Para testar a build web localmente:
+
+```bash
+npm run export:web
+```
+
 ## Next Blocks
 
 Os próximos blocos podem adicionar persistência, telas reais em React Native/Expo,

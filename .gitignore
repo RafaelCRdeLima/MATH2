@@ -4,4 +4,5 @@ dist-test/
 .local-profiles/
 .tmp/
 .expo/
+MATH2/
 npm-debug.log*

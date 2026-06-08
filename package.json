@@ -5,31 +5,27 @@
   "description": "Base modular para um app mobile educacional de matemática.",
   "main": "expo/AppEntry",
   "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web",
+    "start": "EXPO_NO_TYPESCRIPT_SETUP=1 expo start",
+    "android": "EXPO_NO_TYPESCRIPT_SETUP=1 expo start --android",
+    "ios": "EXPO_NO_TYPESCRIPT_SETUP=1 expo start --ios",
+    "web": "EXPO_NO_TYPESCRIPT_SETUP=1 expo start --web",
+    "export:web": "EXPO_NO_TYPESCRIPT_SETUP=1 expo export --platform web --output-dir dist",
     "typecheck": "tsc --noEmit",
     "test": "tsc -p tsconfig.test.json && node dist-test/tests/run-tests.js",
     "demo": "ts-node src/index.ts"
   },
   "dependencies": {
-    "@expo/metro-runtime": "^6.1.2",
-    "@types/react": "^19.2.7",
-    "expo": "^54.0.29",
-    "react": "^19.1.0",
-    "react-native": "^0.81.5"
+    "@expo/metro-runtime": "^56.0.14",
+    "expo": "^56.0.9",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-native": "^0.85.3",
+    "react-native-web": "^0.21.2"
   },
   "devDependencies": {
     "@types/node": "^20.12.0",
+    "@types/react": "^19.2.17",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.0"
-  },
-  "dependencies": {
-    "@expo/metro-runtime": "^56.0.14",
-    "@types/react": "^19.2.17",
-    "expo": "^56.0.9",
-    "react": "^19.2.7",
-    "react-native": "^0.85.3"
   }
 }
