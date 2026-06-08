@@ -157,11 +157,25 @@ export class AppFlowController {
       return this.getAppState();
     }
 
+    const nextIslandMap = this.createIslandMapForProfile(this.state.currentProfile);
+    const archipelago = nextIslandMap.find((item) => item.pathId === trailId);
+
+    if (archipelago === undefined || !archipelago.isUnlocked) {
+      this.state = {
+        ...this.state,
+        status: "TRAIL_MAP",
+        islandMap: nextIslandMap,
+        message: "This trail is still locked."
+      };
+
+      return this.getAppState();
+    }
+
     this.state = {
       ...this.state,
       status: "TRAIL_MAP",
       selectedTrailId: trailId,
-      islandMap: this.createIslandMapForProfile(this.state.currentProfile),
+      islandMap: nextIslandMap,
       learningSessionState: undefined,
       message: undefined
     };

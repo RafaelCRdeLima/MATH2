@@ -6,16 +6,16 @@ import type { ExerciseAnswer } from "./src/domain/models/exercise";
 import type { MascotId } from "./src/domain/models/visual/mascot";
 import { ProfileProgressService } from "./src/application/profile/profile-progress-service";
 import { InMemoryStorageProvider } from "./src/persistence/in-memory-storage-provider";
-import { AssetManager } from "./src/assets/asset-manager";
 import { visualTheme } from "./src/theme/theme-config";
 import { createMobileViewModels } from "./src/mobile/adapters/create-mobile-view-models";
+import { createExpoAssetManager } from "./src/mobile/adapters/expo-asset-resolver";
 import { ProfileSelectionScreen } from "./src/mobile/screens/ProfileSelectionScreen";
 import { MascotSelectionScreen } from "./src/mobile/screens/MascotSelectionScreen";
 import { TrailMapScreen } from "./src/mobile/screens/TrailMapScreen";
 import { LearningSessionScreen } from "./src/mobile/screens/LearningSessionScreen";
 
 export default function App() {
-  const assetManager = useMemo(() => new AssetManager(), []);
+  const assetManager = useMemo(() => createExpoAssetManager(), []);
   const profileCounter = useRef(1);
   const controller = useMemo(
     () =>
@@ -62,6 +62,10 @@ export default function App() {
     setAppState(controller.startIsland(skillId));
   }
 
+  function openTrailMap(trailId: string) {
+    setAppState(controller.openTrailMap(trailId));
+  }
+
   function submitAnswer(answer: ExerciseAnswer) {
     setAppState(controller.submitLearningAnswer(answer));
   }
@@ -98,6 +102,7 @@ export default function App() {
         <TrailMapScreen
           assetManager={assetManager}
           onSelectIsland={startIsland}
+          onSelectTrail={openTrailMap}
           theme={visualTheme}
           viewModel={viewModels.trailMap}
         />

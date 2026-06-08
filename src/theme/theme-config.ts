@@ -35,11 +35,12 @@ export interface Icons {
   star: IconAssetId;
   lockedIsland: IconAssetId;
   unlockedIsland: IconAssetId;
+  completedIsland: IconAssetId;
 }
 
 export interface MascotAssets {
   selectedMascot: MascotId;
-  defaultAnimation: "idle" | "jump" | "happy" | "sad";
+  defaultAnimation: "idle" | "jump" | "happy" | "sad" | "thinking";
 }
 
 export interface SceneAssets {
@@ -106,7 +107,8 @@ export const visualTheme: VisualTheme = {
     emptyHeart: "heartEmpty",
     star: "starFull",
     lockedIsland: "islandLocked",
-    unlockedIsland: "islandUnlocked"
+    unlockedIsland: "islandUnlocked",
+    completedIsland: "islandCompleted"
   },
   mascotAssets: {
     selectedMascot: "capybara",

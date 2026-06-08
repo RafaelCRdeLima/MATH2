@@ -142,6 +142,53 @@ Para um modulo completo, crie uma pasta em `src/application/exercises`.
 Novas trilhas entram como `LearningPath` em `src/domain/fixtures` ou em um
 repositorio real que implemente `LearningContentRepository`.
 
+Para trilhas com novos tipos de exercicio:
+
+1. Declare os tipos em `src/domain/models/exercise.ts`.
+2. Crie um modulo em `src/application/exercises/<trail>`.
+3. Exponha uma funcao como `generateAdditionExercise(skillId, difficultyLevel)`.
+4. Ligue o modulo em `src/application/exercises/exercise-generator.ts`.
+5. Adicione habilidades progressivas na trilha com prerequisitos claros.
+
+## Addition Trail
+
+O Bloco 8 adiciona a trilha `addition` sem alterar a arquitetura:
+
+- `addition_join_groups`
+- `addition_sum_to_5`
+- `addition_sum_to_10`
+- `addition_missing_addend`
+- `addition_word_problem`
+
+Adicao reaproveita `LearningSessionEngine`, `validateAnswer`, coracoes, estrelas,
+progresso, mapa de ilhas, persistencia, assets e UI. A liberacao da trilha vem
+dos prerequisitos em `LearningPath`: a primeira ilha de Adicao depende de dominio
+em Contagem.
+
+Futuras trilhas, como Subtracao e Fracoes, devem seguir o mesmo desenho: gerador
+proprio em `application/exercises`, trilha declarada em `domain/fixtures` e UI
+consumindo somente ViewModels.
+
+## Subtraction Trail
+
+O Bloco 9 adiciona a trilha `subtraction` seguindo o mesmo padrao:
+
+- `subtraction_remove_objects`
+- `subtraction_to_5`
+- `subtraction_to_10`
+- `subtraction_missing_part`
+- `subtraction_word_problem`
+
+Subtracao reaproveita `LearningSessionEngine`, `validateAnswer`, coracoes,
+estrelas, progresso, mapa, persistencia, assets e UI. A primeira ilha depende de
+habilidades iniciais dominadas em Contagem e Adicao. Nenhuma regra de subtracao
+fica em componentes React Native; a UI apenas lista trilhas/ilhas via ViewModels
+e envia respostas ao controlador.
+
+Novas trilhas devem continuar isolando conteudo pedagogico em
+`src/application/exercises/<trail>` e declarando liberacao em
+`src/domain/fixtures/learning-paths.ts`.
+
 ## Mascots
 
 Mascotes sao selecionados por `MascotManager`. O restante do sistema recebe apenas

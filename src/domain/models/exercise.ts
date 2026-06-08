@@ -6,10 +6,16 @@ export type ExerciseType =
   | "compare_groups"
   | "number_sequence"
   | "countdown_sequence"
-  | "addition_visual"
-  | "addition_sentence"
-  | "subtraction_visual"
-  | "subtraction_sentence";
+  | "addition_join_groups"
+  | "addition_sum_to_5"
+  | "addition_sum_to_10"
+  | "addition_missing_addend"
+  | "addition_word_problem"
+  | "subtraction_remove_objects"
+  | "subtraction_to_5"
+  | "subtraction_to_10"
+  | "subtraction_missing_part"
+  | "subtraction_word_problem";
 
 export type DifficultyLevel = 1 | 2 | 3 | 4 | 5;
 

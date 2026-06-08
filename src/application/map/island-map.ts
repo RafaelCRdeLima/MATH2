@@ -14,6 +14,8 @@ export interface TrailIslandNode {
 export interface IslandArchipelago {
   pathId: string;
   title: string;
+  isUnlocked: boolean;
+  isCompleted: boolean;
   islands: TrailIslandNode[];
 }
 
@@ -24,6 +26,10 @@ export function createIslandMap(
   return paths.map((path) => ({
     pathId: path.id,
     title: path.name,
+    isUnlocked: path.skills[0] === undefined ? false : canUnlockSkill(path.skills[0], progress),
+    isCompleted: path.skills.every(
+      (skill) => getEffectiveMasteryLevel(skill, progress) === "MASTERED"
+    ),
     islands: path.skills.map((skill, index) => ({
       id: `${path.id}-island-${index + 1}`,
       skillId: skill.id,

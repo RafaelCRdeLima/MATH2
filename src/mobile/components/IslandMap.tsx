@@ -18,7 +18,13 @@ export function IslandMap({ viewModel, assetManager, theme, onSelectIsland }: Is
       {viewModel.islands.map((island) => (
         <IslandNode
           key={island.id}
-          asset={assetManager.getIconAsset(island.isUnlocked ? "islandUnlocked" : "islandLocked")}
+          asset={assetManager.getIconAsset(
+            island.isCompleted
+              ? "islandCompleted"
+              : island.isUnlocked
+                ? "islandUnlocked"
+                : "islandLocked"
+          )}
           isCompleted={island.isCompleted}
           isUnlocked={island.isUnlocked}
           onPress={() => onSelectIsland(island.skillId)}

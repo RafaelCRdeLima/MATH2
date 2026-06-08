@@ -16,10 +16,17 @@ export interface ResolvedAsset {
   category: AssetCategory;
   path: string;
   type: AssetFile["type"];
+  fallbackText: string;
+  fallbackEmoji: string;
+  isAvailable: boolean;
+  source?: unknown;
 }
 
 export class AssetManager {
-  constructor(private readonly config: AssetConfig = assetConfig) {}
+  constructor(
+    private readonly config: AssetConfig = assetConfig,
+    private readonly localSources: Record<string, unknown> = {}
+  ) {}
 
   getMascotAsset(mascotId: MascotId, animation: MascotAnimation): ResolvedAsset {
     return this.resolve(`mascots.${mascotId}.${animation}`, "mascot", this.config.mascots[mascotId][animation]);
@@ -46,11 +53,26 @@ export class AssetManager {
   }
 
   private resolve(key: string, category: AssetCategory, file: AssetFile): ResolvedAsset {
+    const source = this.localSources[key];
+    const isAvailable = file.isAvailable && (source !== undefined || file.type === "svg");
+
+    if (!isAvailable && isDevelopment()) {
+      console.warn(`Missing visual asset for ${key}. Falling back to text.`);
+    }
+
     return {
       key,
       category,
       path: file.path,
-      type: file.type
+      type: file.type,
+      fallbackText: file.fallbackText,
+      fallbackEmoji: file.fallbackEmoji,
+      isAvailable,
+      source
     };
   }
+}
+
+function isDevelopment(): boolean {
+  return typeof process !== "undefined" && process.env.NODE_ENV !== "production";
 }

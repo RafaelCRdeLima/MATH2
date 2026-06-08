@@ -6,7 +6,7 @@ import type { VisualTheme } from "../../../theme/theme-config";
 export interface LearningSessionViewModel {
   status: LearningSessionState["status"];
   mascotId: MascotId;
-  mascotAnimation: "idle" | "jump" | "happy" | "sad";
+  mascotAnimation: "idle" | "jump" | "happy" | "sad" | "thinking";
   trailTitle?: string;
   islandTitle?: string;
   islandProgressRatio: number;

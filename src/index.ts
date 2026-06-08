@@ -24,6 +24,11 @@ export { createLearningMapViewModel } from "./application/learning-map/learning-
 export { defaultTheme } from "./ui/theme/tokens";
 export { generateCountingExercise } from "./application/exercises/counting/counting-exercise-generator";
 export type { CountingExercise } from "./application/exercises/counting/counting-exercise-types";
+export { generateAdditionExercise } from "./application/exercises/addition/addition-exercise-generator";
+export type { AdditionExercise } from "./application/exercises/addition/addition-exercise-types";
+export { generateSubtractionExercise } from "./application/exercises/subtraction/subtraction-exercise-generator";
+export type { SubtractionExercise } from "./application/exercises/subtraction/subtraction-exercise-types";
+export { generateExerciseForSkill } from "./application/exercises/exercise-generator";
 export { validateAnswer } from "./application/exercises/answer-validation";
 export { HeartsSystem } from "./application/rewards/hearts-system";
 export { StarSystem } from "./application/rewards/star-system";

@@ -69,6 +69,25 @@ Uma sessao entra em uma ilha, gera exercicios de contagem, registra acertos e er
 controla coracoes e estrelas, completa a ilha ao bater a meta e libera a proxima
 ilha pelo progresso do aluno.
 
+## Adding Learning Trails
+
+Novas trilhas seguem o mesmo padrao:
+
+1. Adicione `ExerciseType` em `src/domain/models/exercise.ts`.
+2. Crie um gerador em `src/application/exercises/<trail>`.
+3. Registre a escolha do gerador em `src/application/exercises/exercise-generator.ts`.
+4. Adicione a trilha e habilidades em `src/domain/fixtures/learning-paths.ts`.
+5. Defina prerequisitos pedagogicos nas habilidades.
+6. Reuse `LearningSessionEngine`, mapa, estrelas, coracoes, progresso e UI.
+
+A trilha de Adicao usa esse fluxo: seus exercicios ficam em
+`src/application/exercises/addition`, e a UI apenas recebe a trilha pelo ViewModel.
+A trilha de Subtracao segue o mesmo desenho em
+`src/application/exercises/subtraction`.
+
+Fracoes e outras trilhas devem repetir esse padrao: gerador proprio, habilidades
+na fixture, prerequisitos declarados e UI consumindo somente ViewModels.
+
 ## Local Persistence
 
 A persistencia local fica em `src/persistence` e e acessada por
@@ -107,6 +126,14 @@ nomes de arquivo.
 
 Para trocar assets, altere apenas `assetConfig`. Os componentes React Native nao
 usam caminhos fixos.
+
+Os placeholders atuais ficam em `assets/` como SVGs simples. Para PNG/GIF reais
+no Expo, coloque os arquivos em `assets`, atualize `src/assets/asset-config.ts`
+e registre o `require()` semantico em
+`src/mobile/adapters/expo-asset-resolver.ts`.
+
+Se um arquivo estiver ausente ou nao for renderizavel, a UI mostra fallback
+visual por texto/emoji e registra aviso em desenvolvimento.
 
 ## Theme And Mascots
 

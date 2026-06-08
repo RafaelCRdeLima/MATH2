@@ -1,16 +1,11 @@
-import type {
-  DifficultyLevel,
-  ExerciseAnswer,
-  ExercisePrompt
-} from "../../domain/models/exercise";
+import type { ExerciseAnswer, ExercisePrompt } from "../../domain/models/exercise";
 import type { LearningPath, Skill } from "../../domain/models/learning-path";
 import type { MasteryLevel } from "../../domain/models/mastery-level";
 import type { StudentProgress } from "../../domain/models/student-progress";
 import { findLearningPath, findSkill, getEffectiveMasteryLevel } from "../../pedagogy/learning-path-service";
 import { updateSkillMastery } from "../../progress/student-progress-service";
 import { validateAnswer } from "../exercises/answer-validation";
-import { generateCountingExercise } from "../exercises/counting/counting-exercise-generator";
-import type { CountingExercise } from "../exercises/counting/counting-exercise-types";
+import { generateExerciseForSkill } from "../exercises/exercise-generator";
 import { createIslandMap, type IslandArchipelago } from "../map/island-map";
 import { ProgressTracker } from "../progress/progress-tracker";
 import { HeartsSystem, type HeartsState } from "../rewards/hearts-system";
@@ -46,7 +41,7 @@ export interface LearningSessionState {
   encouragementMessage?: string;
   canTryAgain: boolean;
   canGoNext: boolean;
-  mascotExpression: "idle" | "happy" | "sad" | "jump";
+  mascotExpression: "idle" | "happy" | "sad" | "jump" | "thinking";
   pendingAnimation?: "none" | "jump_to_next_island" | "celebrate" | "gentle_error";
   studentProgress: StudentProgress;
   islandMap: IslandArchipelago[];
@@ -103,7 +98,7 @@ export class LearningSessionEngine {
       islandProgressRatio: 0,
       canTryAgain: false,
       canGoNext: false,
-      mascotExpression: "idle",
+      mascotExpression: "thinking",
       pendingAnimation: "none",
       studentProgress: this.studentProgress,
       islandMap: createIslandMap(this.paths, this.studentProgress)
@@ -329,28 +324,8 @@ export class LearningSessionEngine {
       : getEffectiveMasteryLevel(skill, this.studentProgress);
   }
 
-  private generateExercise(skill: Skill): CountingExercise {
-    return generateCountingExercise(skill.id, this.getDifficultyForSkill(skill), this.random);
-  }
-
-  private getDifficultyForSkill(skill: Skill): DifficultyLevel {
-    if (skill.exerciseTypes.includes("countdown_sequence")) {
-      return 5;
-    }
-
-    if (skill.exerciseTypes.includes("number_sequence")) {
-      return 4;
-    }
-
-    if (skill.exerciseTypes.includes("compare_groups")) {
-      return 3;
-    }
-
-    if (skill.exerciseTypes.includes("count_objects_to_10")) {
-      return 2;
-    }
-
-    return 1;
+  private generateExercise(skill: Skill): ExercisePrompt {
+    return generateExerciseForSkill(skill, this.random);
   }
 
   private requireTrail(trailId: string): LearningPath {
